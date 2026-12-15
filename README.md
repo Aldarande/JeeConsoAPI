@@ -11,6 +11,10 @@
 
 ---
 
+## Aperçu
+
+![Widget JeeConsoAPI (données fictives)](docs/images/jeeconsoapi_widget.png)
+
 ## Description
 
 JeeConsoAPI récupère chaque jour la consommation électrique de votre compteur Linky et
