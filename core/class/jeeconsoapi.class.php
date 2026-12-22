@@ -126,7 +126,7 @@ function jeeconsoapi_user_agent() {
                 $version = (string) $info['pluginVersion'];
             }
         }
-        $ua = 'JeeConsoAPI/' . $version . ' (Jeedom plugin) - github.com/Aldarande/JeeConsoAPI';
+        $ua = 'JeeConsoAPI/' . $version . ' (Jeedom plugin) - github.com/Aldarande';
     }
     return $ua;
 }

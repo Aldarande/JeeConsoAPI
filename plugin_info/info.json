@@ -13,7 +13,7 @@
   "pluginVersion": "0.1.0",
   "documentation": "https://aldarande.github.io/JeeConsoAPI/#language#/index.html",
   "changelog": "https://aldarande.github.io/JeeConsoAPI/#language#/changelog.html",
-  "bugs": "https://github.com/Aldarande/JeeConsoAPI/issues",
+  "bugs": "",
   "language": [
     "fr_FR"
   ],
