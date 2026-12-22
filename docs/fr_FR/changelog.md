@@ -2,6 +2,12 @@
 
 ---
 
+## En cours (bêta)
+
+### Nouveautés
+
+- **Version du plugin dans sa page de configuration** : le cadre « État » affiche le numéro de version au lieu de la date de publication, suivi de « (beta) » pour une version bêta. La date reste visible au survol.
+
 ## 0.1.0 — 27 août 2026
 
 Première version. Périmètre « consommation seule ».

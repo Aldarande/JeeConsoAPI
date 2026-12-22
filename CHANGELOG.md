@@ -7,6 +7,12 @@ respecte le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ---
 
+## [Non publié]
+
+### Fonctionnalités
+
+- **Version du plugin dans sa page de configuration** : le cadre « État » affiche le numéro de version au lieu de la date de publication, suivi de « (beta) » pour une version bêta. La date reste visible au survol.
+
 ## [0.1.0] — 2026-08-27
 
 Première version. Périmètre « consommation seule ».

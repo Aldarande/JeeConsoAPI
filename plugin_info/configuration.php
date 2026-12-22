@@ -150,3 +150,35 @@ if (!isConnect('admin')) {
 
     </fieldset>
 </form>
+
+<?php
+/* Version du plugin dans le cadre « État ».
+ * Le core y écrit la date de la source (Market, GitHub), puis charge cette page : on remplace la date par
+ * `pluginVersion` de l'info.json, suivi de « (beta) » hors canal stable. La date reste en infobulle.
+ * Affichage seul : la version enregistrée par le core (update::localVersion) doit rester une date, car il la
+ * compare à celle du Market pour détecter les mises à jour. */
+call_user_func(function () {
+  $info = json_decode((string) @file_get_contents(dirname(__FILE__) . '/info.json'), true);
+  if (empty($info['id']) || empty($info['pluginVersion'])) {
+    return;
+  }
+  $version = (string) $info['pluginVersion'];
+  // Canal d'installation : « stable » ou « beta » depuis le Market, nom de la branche depuis GitHub.
+  $update = update::byTypeAndLogicalId('plugin', $info['id']);
+  $canal = is_object($update) ? (string) $update->getConfiguration('version') : '';
+  if (!in_array($canal, array('', 'stable', 'master', 'main'), true)) {
+    $version .= ' (beta)';
+  }
+?>
+<script>
+(function (version) {
+  var racine = (document.currentScript && document.currentScript.closest('#div_confPlugin')) || document;
+  var champ = racine.querySelector('#span_plugin_install_date');
+  if (!champ) return;
+  champ.title = champ.textContent;
+  champ.textContent = version;
+})(<?php echo json_encode($version, JSON_HEX_TAG | JSON_HEX_AMP); ?>);
+</script>
+<?php
+});
+?>
